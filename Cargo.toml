@@ -1,0 +1,16 @@
+[package]
+name = "plinko-sender"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libc = { version = "0.2.189", default-features = false }
+
+[profile.release]
+opt-level = "z"        # smallest codegen
+lto = "fat"            # best cross-crate dedup (slower builds)
+codegen-units = 4      # helps optimizer & size
+panic = "abort"        # no unwinding tables
+strip = "symbols"      # remove symbol table
+debug = false          # no DWARF
+incremental = false    # deterministic, no incr cache
