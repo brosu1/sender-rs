@@ -394,6 +394,11 @@ impl Sender {
         })
     }
 
+    /// The local IPv4 address sends go out from.
+    pub fn src_ip(&self) -> Ipv4Addr {
+        Ipv4Addr::from(self.src_ip)
+    }
+
     /// Resolve egress path to `ip` (ARP for the next-hop MAC) and build the
     /// frame template targeting UDP `dport`.
     pub fn set_ip(&mut self, ip: &str, dport: u16) -> io::Result<()> {
